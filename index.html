@@ -4,52 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
-<title>MyAdmin</title>
+<title>ModAdmin</title>
 <style>
 :root{--bg:#0d1117;--bg2:#161b22;--card:#1c222b;--bd:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922;--err:#f85149;--rad:12px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;font-size:14px;overflow-x:hidden}
 .hidden{display:none!important}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.btn{background:#262d37;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);min-width:0}
+.btn{background:#262d37;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .btn.primary{background:var(--acc);color:#06121e;border-color:var(--acc)}
 .btn.danger{background:rgba(248,81,73,.15);color:var(--err);border-color:var(--err)}
-.btn.sm{padding:6px 10px;font-size:12px} .btn.icon{padding:6px 10px;font-size:16px}
-input,select,textarea{width:100%;background:#0d1117;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;font-size:13px;outline:none}
+.btn.sm{padding:5px 9px;font-size:12px} .btn.icon{padding:6px 10px;font-size:16px}
+input,select,textarea{width:100%;background:#0d1117;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 11px;font-size:13px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--acc)}
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:16px}
 .login-card{width:100%;max-width:360px;display:flex;flex-direction:column;gap:11px;text-align:center}
 .err{color:var(--err);font-size:12px;min-height:16px}
-.topbar{height:52px;background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:0 12px;position:sticky;top:0;z-index:30}
-.brand{font-weight:800;font-size:15px} .brand span{color:var(--acc)}
+.topbar{height:52px;background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:0 12px;position:sticky;top:0;z-index:45}
+.brand{font-weight:800;font-size:15px;white-space:nowrap} .brand span{color:var(--acc)}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
-.badge{background:rgba(88,166,255,.15);color:var(--acc);padding:4px 8px;border-radius:20px;font-size:11px;font-weight:600}
-.main-wrap{display:flex;min-height:calc(100vh - 52px)}
-.sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--bd);padding:10px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
-.workspace{flex:1;padding:12px;overflow-x:hidden;display:flex;flex-direction:column;gap:12px}
+.badge{background:rgba(88,166,255,.15);color:var(--acc);padding:4px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.main-wrap{display:flex;min-height:calc(100dvh - 52px);width:100%}
+.sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--bd);padding:10px 10px 24px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;height:calc(100dvh - 52px);position:sticky;top:52px;overflow-y:auto;overscroll-behavior:contain}
+.workspace{flex:1;min-width:0;padding:12px;overflow-x:hidden;display:flex;flex-direction:column;gap:12px}
 .nav-grp{font-size:11px;text-transform:uppercase;color:var(--mut);margin:10px 8px 4px;letter-spacing:.7px}
-.nav-item{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:8px;cursor:pointer;color:var(--tx);font-size:13px;border:1px solid transparent}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:8px;cursor:pointer;color:var(--tx);font-size:13px;border:1px solid transparent;flex-shrink:0}
 .nav-item.active{background:rgba(88,166,255,.14);color:var(--acc);border-color:rgba(88,166,255,.35)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .kpi-val{font-size:21px;font-weight:800;margin:4px 0} .mut{color:var(--mut);font-size:12px}
 .bar{height:8px;background:#0d1117;border-radius:6px;overflow:hidden;border:1px solid var(--bd);margin-top:6px}
 .bar>i{display:block;height:100%;background:var(--acc)} .bar.ok>i{background:var(--ok)} .bar.warn>i{background:var(--warn)} .bar.err>i{background:var(--err)}
-.tbl-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl-wrap{overflow-x:auto;max-width:100%} table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:8px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle} th{color:var(--mut);font-weight:600}
-pre,.mono{font-family:ui-monospace,monospace;font-size:12px;background:#0d1117;border:1px solid var(--bd);border-radius:8px;padding:10px;overflow:auto}
+pre,.mono{font-family:ui-monospace,monospace;font-size:12px;background:#0d1117;border:1px solid var(--bd);border-radius:8px;padding:10px;overflow:auto;max-width:100%}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px;z-index:50}
-.modal{width:100%;max-width:540px;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.toasts{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:60}
-.toast{background:var(--card);border:1px solid var(--acc);padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
-@media(max-width:768px){.sidebar{position:fixed;left:0;top:52px;bottom:0;z-index:40;transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}}
+.modal{width:100%;max-width:540px;max-height:90dvh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.toasts{position:fixed;right:12px;bottom:12px;left:12px;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:60}
+.toast{pointer-events:auto;background:var(--card);border:1px solid var(--acc);padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.5);max-width:100%}
+@media(max-width:900px){.sidebar{position:fixed;left:0;top:52px;bottom:0;height:calc(100dvh - 52px);z-index:40;transform:translateX(-105%);transition:.2s;box-shadow:8px 0 28px rgba(0,0,0,.6)}.sidebar.open{transform:translateX(0)}.workspace{padding:10px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="loginBox" class="login-wrap">
   <form id="loginForm" class="card login-card">
-    <h2>⚡ MyAdmin</h2>
+    <h2>⚡ ModAdmin</h2>
     <input id="lSrv" value="https://blik.lol/admin" placeholder="URL админки (https://blik.lol/admin)" required>
+    <div class="row" style="justify-content:center">
+      <button type="button" class="btn sm" onclick="document.getElementById('lSrv').value='https://blik.lol/admin'">🌐 blik.lol</button>
+      <button type="button" class="btn sm" onclick="document.getElementById('lSrv').value='http://127.0.0.1:8080/admin'">🏠 127.0.0.1:8080</button>
+    </div>
     <input id="lUser" value="admin" placeholder="Логин" required>
     <input id="lPass" type="password" placeholder="Пароль" required>
     <button type="submit" class="btn primary">Войти</button>
@@ -59,7 +63,7 @@ pre,.mono{font-family:ui-monospace,monospace;font-size:12px;background:#0d1117;b
 <div id="appBox" class="app hidden">
   <header class="topbar">
     <button id="menuBtn" class="btn icon">☰</button>
-    <div class="brand">⚡ MyAdmin</div>
+    <div class="brand">⚡ ModAdmin</div>
     <div class="top-actions">
       <button id="srvBtn" class="btn sm" title="Адрес сервера">🌐</button>
       <span id="uName" class="badge"></span>
@@ -73,6 +77,8 @@ pre,.mono{font-family:ui-monospace,monospace;font-size:12px;background:#0d1117;b
 <script src="cordova.js" onerror="void 0"></script>
 <script>
 const DEFAULT_URL = "https://blik.lol/admin";
+const ALLOW_MODS = [];
+const START_MOD = "";
 const $ = s => document.querySelector(s);
 window.AdminApp = {
   csrf: '', modules: [], reg: {}, cur: null,
@@ -104,12 +110,9 @@ window.AdminApp = {
     const opt = { method: body !== null ? 'POST' : 'GET', headers: hdr };
     if (body !== null) opt.body = isFD ? body : JSON.stringify(body);
     const r = await fetch(`${this.srv()}/api.php?module=${mod}&action=${act}${qs}`, opt);
-    if (r.status === 401) {
-      this.token = ''; localStorage.removeItem('myadmin_token');
-      $('#appBox').classList.add('hidden'); $('#loginBox').classList.remove('hidden');
-      throw new Error('Требуется вход');
-    }
-    const d = await r.json();
+    if (r.status === 401) { this.token = ''; localStorage.removeItem('myadmin_token'); $('#appBox').classList.add('hidden'); $('#loginBox').classList.remove('hidden'); throw new Error('Требуется вход'); }
+    const raw = await r.text(); let d;
+    try { d = JSON.parse(raw); } catch { throw new Error(`HTTP ${r.status}: ${raw.replace(/<[^>]+>/g,' ').trim().slice(0,180)}`); }
     if (!d.ok) throw new Error(d.error || 'Ошибка API');
     return d;
   },
@@ -129,71 +132,43 @@ window.AdminApp = {
     document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.id === id));
     const m = this.modules.find(x => x.id === id), ws = $('#workspace');
     if (!m) return;
-    ws.innerHTML = '<div class="card mut">Загрузка модуля...</div>';
+    ws.innerHTML = '<div class="card mut">Загрузка...</div>';
     if (m.has_css && !$(`#css_${id}`)) document.head.insertAdjacentHTML('beforeend', `<link id="css_${id}" rel="stylesheet" href="${this.srv()}/modules/${id}/view.css">`);
-    if (m.has_js && !this.reg[id]) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${this.srv()}/modules/${id}/view.js?v=${Date.now()}`; s.onload = res; s.onerror = () => rej(new Error('Не загружен view.js')); document.body.appendChild(s); });
+    if (m.has_js && !this.reg[id]) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${this.srv()}/modules/${id}/view.js?v=${Date.now()}`; s.onload = res; s.onerror = () => rej(new Error('Ошибка загрузки модуля')); document.body.appendChild(s); });
     ws.innerHTML = ''; this.reg[id]?.mount(ws, params);
   }
 };
-
 document.addEventListener('click', async e => {
-  const a = e.target.closest('a[href^="api.php"]');
-  if (!a) return;
-  e.preventDefault();
+  const a = e.target.closest('a[href^="api.php"]'); if (!a) return; e.preventDefault();
   const url = `${AdminApp.srv()}/${a.getAttribute('href')}&_token=${encodeURIComponent(AdminApp.token)}`;
-  if (window.AndroidExporter) {
+  if (window.AndroidExporter && !/file=tar|backup_manager|files&action=download/.test(url)) {
     try {
-      AdminApp.toast('Сохранение файла...');
-      const r = await fetch(url);
-      const cd = r.headers.get('content-disposition') || '';
-      const fn = (cd.match(/filename="([^"]+)"/) || [])[1] || ('export_' + Date.now() + '.txt');
-      const txt = await r.text();
-      const res = window.AndroidExporter.saveToDownloads(fn, txt);
+      AdminApp.toast('Сохранение...'); const r = await fetch(url);
+      const cd = r.headers.get('content-disposition') || '', fn = (cd.match(/filename="([^"]+)"/) || [])[1] || ('export_' + Date.now() + '.txt');
+      const res = window.AndroidExporter.saveToDownloads(fn, await r.text());
       AdminApp.toast(String(res).startsWith('OK:') ? 'Сохранено: ' + res.slice(3) : 'Выберите папку');
     } catch (err) { AdminApp.toast(err.message, true); }
-  } else window.open(url, '_blank');
+  } else window.open(url, '_system');
 });
-
 async function bootAdmin() {
   $('#lSrv').value = AdminApp.srv();
   if (!AdminApp.token) { $('#loginBox').classList.remove('hidden'); $('#appBox').classList.add('hidden'); return; }
   const s = await AdminApp.api('core', 'status');
   if (!s.logged) { $('#loginBox').classList.remove('hidden'); $('#appBox').classList.add('hidden'); return; }
   $('#loginBox').classList.add('hidden'); $('#appBox').classList.remove('hidden');
-  $('#uName').textContent = s.user; AdminApp.modules = s.modules || []; AdminApp.renderNav();
-  if (AdminApp.modules.length) AdminApp.open(AdminApp.modules[0].id);
+  $('#uName').textContent = s.user;
+  let mods = s.modules || []; if (ALLOW_MODS.length) mods = mods.filter(m => ALLOW_MODS.includes(m.id));
+  AdminApp.modules = mods; AdminApp.renderNav();
+  const target = (START_MOD && mods.find(m => m.id === START_MOD)) ? START_MOD : (mods[0]?.id || '');
+  if (target) AdminApp.open(target);
 }
-
 $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
 $('#outBtn').onclick = async () => { try { await AdminApp.api('core', 'logout', {}); } catch {} AdminApp.token = ''; localStorage.removeItem('myadmin_token'); location.reload(); };
-$('#srvBtn').onclick = () => {
-  AdminApp.modal(`<h3>🌐 Адрес сервера</h3><input id="nSrv" value="${AdminApp.esc(AdminApp.srv())}"><div class="row"><button class="btn sm" onclick="$('#nSrv').value='https://blik.lol/admin'">blik.lol</button><button class="btn sm" onclick="$('#nSrv').value='http://127.0.0.1:8080/admin'">localhost:8080</button></div><div class="row"><button id="srvSave" class="btn primary">Сохранить</button><button onclick="AdminApp.closeModal()" class="btn">Отмена</button></div>`);
-  $('#srvSave').onclick = () => { localStorage.setItem('myadmin_url', $('#nSrv').value.trim().replace(/\/+$/,'')); AdminApp.closeModal(); location.reload(); };
-};
-$('#loginForm').onsubmit = async e => {
-  e.preventDefault(); $('#lErr').textContent = '';
-  localStorage.setItem('myadmin_url', $('#lSrv').value.trim().replace(/\/+$/, ''));
-  try {
-    const r = await AdminApp.api('core', 'login', { user: $('#lUser').value, pass: $('#lPass').value, token_auth: true, device: 'APK-' + (navigator.platform || 'Android') });
-    if (r.token) { AdminApp.token = r.token; localStorage.setItem('myadmin_token', r.token); }
-    bootAdmin();
-  } catch (err) { $('#lErr').textContent = err.message; }
-};
-$('#passBtn').onclick = () => {
-  AdminApp.modal('<h3>🔑 Смена пароля</h3><input id="pOld" type="password" placeholder="Старый пароль"><input id="pNew" type="password" placeholder="Новый пароль"><div class="row"><button id="pSave" class="btn primary">Сохранить</button><button onclick="AdminApp.closeModal()" class="btn">Отмена</button></div>');
-  $('#pSave').onclick = async () => { try { await AdminApp.api('core', 'change_pass', { old: $('#pOld').value, new: $('#pNew').value }); AdminApp.closeModal(); AdminApp.toast('Пароль изменён'); } catch (e) { AdminApp.toast(e.message, true); } };
-};
-document.addEventListener('deviceready', () => {
-  document.addEventListener('backbutton', e => {
-    e.preventDefault();
-    if (!$('#modalRoot').classList.contains('hidden')) return AdminApp.closeModal();
-    if ($('#sidebar').classList.contains('open')) return $('#sidebar').classList.remove('open');
-    if (AdminApp.cur && AdminApp.modules[0] && AdminApp.cur !== AdminApp.modules[0].id) return AdminApp.open(AdminApp.modules[0].id);
-    if (confirm('Выйти из приложения?')) navigator.app?.exitApp();
-  }, false);
-}, false);
+$('#srvBtn').onclick = () => { AdminApp.modal(`<h3>🌐 Сервер</h3><input id="nSrv" value="${AdminApp.esc(AdminApp.srv())}"><div class="row"><button class="btn sm" onclick="$('#nSrv').value='https://blik.lol/admin'">blik.lol</button><button class="btn sm" onclick="$('#nSrv').value='http://127.0.0.1:8080/admin'">127.0.0.1:8080</button></div><div class="row"><button id="srvSave" class="btn primary">Сохранить</button><button onclick="AdminApp.closeModal()" class="btn">Отмена</button></div>`); $('#srvSave').onclick = () => { localStorage.setItem('myadmin_url', $('#nSrv').value.trim().replace(/\/+$/,'')); AdminApp.closeModal(); location.reload(); }; };
+$('#loginForm').onsubmit = async e => { e.preventDefault(); $('#lErr').textContent = ''; localStorage.setItem('myadmin_url', $('#lSrv').value.trim().replace(/\/+$/, '')); try { const r = await AdminApp.api('core', 'login', { user: $('#lUser').value, pass: $('#lPass').value, token_auth: true, device: 'APK' }); if (r.token) { AdminApp.token = r.token; localStorage.setItem('myadmin_token', r.token); } bootAdmin(); } catch (err) { $('#lErr').textContent = err.message; } };
+$('#passBtn').onclick = () => { AdminApp.modal('<h3>🔑 Смена пароля</h3><input id="pOld" type="password" placeholder="Старый"><input id="pNew" type="password" placeholder="Новый"><div class="row"><button id="pSave" class="btn primary">Сохранить</button><button onclick="AdminApp.closeModal()" class="btn">Отмена</button></div>'); $('#pSave').onclick = async () => { try { await AdminApp.api('core', 'change_pass', { old: $('#pOld').value, new: $('#pNew').value }); AdminApp.closeModal(); AdminApp.toast('Пароль изменён'); } catch (e) { AdminApp.toast(e.message, true); } }; };
+document.addEventListener('deviceready', () => { document.addEventListener('backbutton', e => { e.preventDefault(); if (!$('#modalRoot').classList.contains('hidden')) return AdminApp.closeModal(); if ($('#sidebar').classList.contains('open')) return $('#sidebar').classList.remove('open'); if (AdminApp.cur && AdminApp.modules[0] && AdminApp.cur !== AdminApp.modules[0].id) return AdminApp.open(AdminApp.modules[0].id); if (confirm('Выйти?')) navigator.app?.exitApp(); }, false); }, false);
 bootAdmin().catch(e => { $('#loginBox').classList.remove('hidden'); $('#lErr').textContent = e.message; });
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"582e76e6c7a041109b3f4bf4384d650f","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
