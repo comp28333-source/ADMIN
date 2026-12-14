@@ -133,9 +133,14 @@ window.AdminApp = {
     const m = this.modules.find(x => x.id === id), ws = $('#workspace');
     if (!m) return;
     ws.innerHTML = '<div class="card mut">Загрузка...</div>';
-    if (m.has_css && !$(`#css_${id}`)) document.head.insertAdjacentHTML('beforeend', `<link id="css_${id}" rel="stylesheet" href="${this.srv()}/modules/${id}/view.css">`);
-    if (m.has_js && !this.reg[id]) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${this.srv()}/modules/${id}/view.js?v=${Date.now()}`; s.onload = res; s.onerror = () => rej(new Error('Ошибка загрузки модуля')); document.body.appendChild(s); });
-    ws.innerHTML = ''; this.reg[id]?.mount(ws, params);
+    try {
+      if ((m.has_css || m.has_js) && !this.reg[id]) {
+        const a = await this.api('core', 'asset', null, '&id=' + encodeURIComponent(id));
+        if (a.css && !$(`#css_${id}`)) document.head.insertAdjacentHTML('beforeend', `<style id="css_${id}">${a.css}</style>`);
+        if (a.js) (0, eval)(a.js);
+      }
+      ws.innerHTML = ''; this.reg[id]?.mount(ws, params);
+    } catch (err) { ws.innerHTML = `<div class="card err">Ошибка модуля ${this.esc(id)}: ${this.esc(err.message)}</div>`; }
   }
 };
 document.addEventListener('click', async e => {
